@@ -1,55 +1,110 @@
-# SwipeMate – Swipe-Based Dating Application
+# SwipeMate
 
-SwipeMate is a full-stack dating application that enables users to create profiles, swipe on potential matches, and engage in real-time chat. The app is built with a focus on **secure authentication**, **real-time communication**, and **seamless user experience across devices**.
+A full-stack swipe-based matchmaking and chat platform built with the MERN ecosystem.
 
-## Features 🚀
+## Resume Project Summary
 
-- 🔐 **JWT Authentication** – Secure user login and route protection.
-- 🛡️ **Protected Routes** – Ensures only authenticated users can access specific features.
-- 👤 **User Profile Management** – Users can create and update profiles with image uploads.
-- 🖼️ **Cloudinary Integration** – Supports secure image uploads and hosting.
-- 🔄 **Swipe Right/Left Feature** – Dynamic matching system with a custom algorithm.
-- 💬 **Real-time Chat Messaging** – Built with Socket.IO for instant communication.
-- 🔔 **Instant Notifications** – Users receive updates on matches and messages.
-- 🤝 **Matching Algorithm** – Personalized recommendations based on user preferences.
-- 📱 **Mobile-Responsive UI** – Optimized for seamless experience across all devices.
-- 🚀 **Deployed on Render** – Ensuring scalability and high performance.
+**SwipeMate** is a real-time social matchmaking web app where users create profiles, swipe to like/dislike, get matched on mutual likes, and chat instantly.
 
-## Tech Stack 🛠️
+### Key Highlights
 
-### **Frontend:**
-- React.js
-- Material UI
-- CSS (Vanilla & Styled Components)
+- Designed and built a complete full-stack application with authentication, profile management, matching logic, and messaging.
+- Implemented secure JWT-based auth using HTTP-only cookies and protected backend routes.
+- Built swipe flows with preference-aware profile filtering (gender and gender preference matching).
+- Added real-time events for new matches and incoming messages using Socket.IO.
+- Integrated Cloudinary for profile image upload and delivery.
 
-### **Backend:**
-- Node.js
-- Express.js
-- MongoDB
-- Socket.IO
-- JWT (JSON Web Token) Authentication
-- Cloudinary (for profile image uploads)
+## Features
 
-### **Deployment:**
-- Render.com (for full-stack hosting) 
+- User signup, login, and logout
+- JWT authentication and route protection
+- Edit profile with image upload
+- Swipe right/left interactions
+- Mutual match detection
+- Match listing sidebar
+- Real-time chat between matched users
+- Live socket notifications for new matches/messages
+- Responsive UI (desktop + mobile)
 
-## How It Works 🤖
-1. Users **sign up** and create a profile.
-2. They can **upload a profile picture** using Cloudinary.
-3. Users can **swipe right** to like or **swipe left** to pass.
-4. If two users **match**, they can start a **real-time chat**.
-5. The chat system uses **Socket.IO** for **instant messaging and notifications**.
-6. Authentication is handled using **JWT tokens** for **secure access control**.
+## Tech Stack
 
-## Future Enhancements 🛠️
-- 📍 **Geolocation-based Matching**
-- 🎥 **Video Chat Integration**
-- 💡 **AI-powered Match Recommendations**
-- 🔄 **Social Media Login (Google, Facebook, etc.)**
+- **Frontend:** React, Vite, Tailwind CSS, DaisyUI, Zustand, Axios, React Router
+- **Backend:** Node.js, Express.js, MongoDB (Mongoose), Socket.IO, JWT, Cookie Parser
+- **Media:** Cloudinary
+- **Build/Deploy Ready:** Single Node server serves API and client build in production
 
-## Contributing 🤝
-Pull requests are welcome! Feel free to open an issue if you find a bug or have suggestions for improvements.
+## Architecture
 
+- `client/`: React frontend
+- `api/`: Express API, auth, matching, chat, socket server
+- MongoDB stores users, likes/dislikes/matches, and messages
+- Socket.IO handles real-time communication between online users
 
-Made with ❤️ by **Apoorv Tiwari**
+## Local Setup
 
+### 1. Clone and install dependencies
+
+```bash
+git clone <your-repo-url>
+cd SwipeMate
+npm install
+npm install --prefix client
+```
+
+### 2. Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+PORT=5000
+MONGO_URL=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+CLIENT_URL=http://localhost:5173
+
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+```
+
+### 3. Run in development
+
+Backend:
+
+```bash
+npm run dev
+```
+
+Frontend (new terminal):
+
+```bash
+cd client
+npm run dev
+```
+
+### 4. Production build
+
+```bash
+npm run build
+npm start
+```
+
+## Scripts
+
+- `npm run dev` - starts backend server with nodemon
+- `npm run build` - installs deps and builds frontend bundle
+- `npm start` - runs backend server
+- `npm run dev --prefix client` - starts Vite frontend
+
+## Author
+
+**Sakshi Singh**  
+Email: **sak2272003@gmail.com**
+
+---
+
+If you are using this project in a resume/portfolio, keep this section:
+
+**Role:** Full-Stack Developer  
+**Project Type:** Real-time MERN Web Application  
+**Focus Areas:** Authentication, realtime systems, state management, REST APIs, responsive UI
+# SwipeMate
